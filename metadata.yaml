@@ -1,0 +1,19 @@
+name: astrbot_plugin_persona_refine
+display_name: 人格完善
+desc: 慢慢完善人格：记下小习惯、偶尔让机器人上网、被认出不像真人时反思；学榜样、发主动消息；同时统一管理人际关系：好友/群列表、申请审批、退群删好友、群事件通知与自动审核
+version: "1.0.1"
+author: Fishie
+repo: "https://github.com/littlefish3017/plugin"
+astrbot_version: ">=4.17.6"
+support_platforms:
+  - aiocqhttp
+category: 生活
+tags:
+  - 人格
+  - 长期记忆
+  - 主动消息
+  - QQ
+views:
+  - name: panel
+    title: 人格完善
+    description: 人格完善、开关玩法、微调、反思、机器人上网记录，以及私聊人物档案
