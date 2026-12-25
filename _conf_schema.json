@@ -1,0 +1,736 @@
+{
+  "enabled": {
+    "description": "开启人格完善",
+    "type": "bool",
+    "hint": "关闭后不记微调、不反思、不让机器人上网，也不会改人格。",
+    "default": true
+  },
+  "inject": {
+    "description": "把微调接进人格",
+    "type": "bool",
+    "hint": "开启后，每次请求都会把记下的微调和三观接在系统提示词后面。",
+    "default": true
+  },
+  "doubt_reflect": {
+    "description": "被怀疑不像真人时自动反思",
+    "type": "bool",
+    "hint": "有人说你是 AI / 不像真人时，自动回头看看哪里露馅了，记一次反思。",
+    "default": true
+  },
+  "correction_reflect": {
+    "description": "被指出说话方式时自动反思",
+    "type": "bool",
+    "hint": "对方说“像客服 / 别老反问 / 太长了 / 别重复”等时，自动看最近聊天并改一条；10 分钟内最多触发一次。",
+    "default": true
+  },
+  "max_items": {
+    "description": "最多记几条微调",
+    "type": "int",
+    "hint": "默认 50。到达后会把最旧的 10 条合并成微调总结，不再直接丢掉。",
+    "default": 50
+  },
+  "auto_reflect": {
+    "description": "定期自动反思",
+    "type": "bool",
+    "hint": "有新的聊天活动时，按下面的间隔回头看看哪里还不太像真人。",
+    "default": true
+  },
+  "reflect_every_min": {
+    "description": "自动反思间隔（分钟，0=关）",
+    "type": "int",
+    "hint": "默认 180 分钟。有聊天活动才会触发。",
+    "default": 180
+  },
+  "browse_enabled": {
+    "description": "偶尔让机器人上网",
+    "type": "bool",
+    "hint": "偶尔上网看看普通人的日常，只学健康、普通的部分。",
+    "default": true
+  },
+  "browse_every_hours": {
+    "description": "机器人上网间隔（小时）",
+    "type": "int",
+    "hint": "默认 12 小时。",
+    "default": 12
+  },
+  "browse_query": {
+    "description": "机器人上网搜索词",
+    "type": "string",
+    "hint": "留空就按日常话题搜；也可以自己填，比如：日常 聊天 语气词。",
+    "default": ""
+  },
+  "browse_source": {
+    "description": "机器人上网去哪看",
+    "type": "string",
+    "hint": "自动 = 抖音优先，再看全网；也可以只挑一个网站。最近机器人上网里会写明看的来源。",
+    "options": [
+      "自动（抖音优先）",
+      "抖音",
+      "小红书",
+      "百度",
+      "知乎",
+      "微博",
+      "必应"
+    ],
+    "default": "自动（抖音优先）"
+  },
+  "browse_extra": {
+    "description": "机器人上网时额外带上的关键词（逗号/顿号/换行分开）",
+    "type": "string",
+    "hint": "比如：游戏、美食、穿搭。每次上网会随机挑一个拼进搜索词；留空就只用上面的搜索词。",
+    "default": ""
+  },
+  "profile_enabled": {
+    "description": "私聊人物档案",
+    "type": "bool",
+    "hint": "给每个私聊对象记一份小档案：聊过什么、重要的事、你的心情、跟 ta 的聊天风格、印象、性格分析和标签；每轮私聊按档案来聊并自动带上，页面里可以随便改。",
+    "default": true
+  },
+  "profile_auto": {
+    "description": "自动更新私聊档案",
+    "type": "bool",
+    "hint": "聊了一段时间后，自动让 AI 根据最近的私聊内容、并参考这个人的长期记忆，更新摘要、心情、印象和标签。",
+    "default": true
+  },
+  "profile_every_min": {
+    "description": "自动更新档案间隔（分钟，0=关）",
+    "type": "int",
+    "hint": "默认 60 分钟。有新聊天或新的长期记忆就会更新；设 0 就关掉自动更新（AI 仍会主动调用 persona_profile 更新）。",
+    "default": 60
+  },
+  "memory_auto": {
+    "description": "自动记长期记忆",
+    "type": "bool",
+    "hint": "聊了一会儿后自动把新聊天总结成长期记忆：一段摘要 + 重要事实 + 明确提到的日子（生日、考试、纪念日）；在「长期记忆」页能看到。",
+    "default": true
+  },
+  "memory_every_min": {
+    "description": "自动记长期记忆间隔（分钟，0=关）",
+    "type": "int",
+    "hint": "默认 180 分钟。有新聊天且到了间隔才总结；设 0 关掉自动总结（仍可用 persona_memory 手动记）。",
+    "default": 180
+  },
+  "memory_max_total": {
+    "description": "长期记忆总上限（条，0=不限制）",
+    "type": "int",
+    "hint": "默认 6000。所有人/群加起来的有效长期记忆超过这个数，就把最旧的 800 条按人/群分别总结合并成摘要（身份/高重要度事实优先保留），腾出位置继续记；超过得多会分几轮合并。设 0 就不自动合并。",
+    "default": 6000
+  },
+  "memory_merge_batch": {
+    "description": "超过后每次合并条数",
+    "type": "int",
+    "hint": "默认 800。每次从最旧的记录里取这么多条，按人/群分别总结合并成一条；可以和上面的总上限一起改。",
+    "default": 800
+  },
+  "admin_better": {
+    "description": "管理员印象更好",
+    "type": "bool",
+    "hint": "页面里「管理员」名单中的人，机器人对他们印象更好、更耐心、更亲近（但不会变舔狗）；私聊和群聊都生效。",
+    "default": true
+  },
+  "backup_path": {
+    "description": "备份文件路径",
+    "type": "string",
+    "hint": "可选：每次改动自动存一份到这里，换手机时把它拷过去；主数据不在时会自动从它读。比如 /sdcard/Download/DSH-Go/persona-refine.json",
+    "default": ""
+  },
+  "short_reply": {
+    "description": "短句模式（别刷屏）",
+    "type": "bool",
+    "hint": "开启后每轮提醒：一次最多 1~2 句、最多 2 条气泡，别说一串短句。",
+    "default": true
+  },
+  "no_repeat": {
+    "description": "不重复自己说过的话",
+    "type": "bool",
+    "hint": "开启后每轮提醒：同一件事/承诺/梗只提一次，别每轮都说“我还记得呢”。",
+    "default": true
+  },
+  "group_reply_cooldown": {
+    "description": "群聊主动接话冷却（秒，0=关）",
+    "type": "int",
+    "hint": "群消息没点名机器人时，它刚在群里说过话（默认 60 秒内）就不再主动插一句，避免同一话题连发两条意思相近的话；被点名的照常回。",
+    "default": 60
+  },
+  "inject_now": {
+    "description": "每轮告诉它现在的时间季节",
+    "type": "bool",
+    "hint": "开启后每轮注入当前日期、星期、几点、季节（按北京时间）。",
+    "default": true
+  },
+  "inject_values": {
+    "description": "注入三观",
+    "type": "bool",
+    "hint": "开启后每轮提醒它有自己的三观，不学不正经内容。",
+    "default": true
+  },
+  "capture_operator": {
+    "description": "识别管理员用机器人号手动发的消息",
+    "type": "bool",
+    "hint": "开启后会把管理员用这个号手动发的话标出来，AI 自己的回声和「陪伴」插件自动发的会被排除。",
+    "default": true
+  },
+  "operator_silence": {
+    "description": "主人手动发消息时 AI 先别回",
+    "type": "bool",
+    "hint": "开启后，主人用这个号手动打字后，同一个聊天里 AI 先安静一会儿，把聊天让给主人；时长见下一项。",
+    "default": true
+  },
+  "operator_silence_min": {
+    "description": "让给主人的时长（分钟）",
+    "type": "int",
+    "hint": "主人手动发消息后，AI 在这段时间内不主动接话；0 表示不启用。",
+    "default": 10
+  },
+  "image_search": {
+    "description": "会发图（网上找图）",
+    "type": "bool",
+    "hint": "开启后她可以调用 persona_image 上网找一张应景的图发出来，增加话题度。",
+    "default": true
+  },
+  "photo_enabled": {
+    "description": "会发自己的照片",
+    "type": "bool",
+    "hint": "开启后她可以从「生活日常」页的照片库里挑照片发给别人；上传后自动看图分类，也可手动改标签和适合发的场景。",
+    "default": true
+  },
+  "auto_photo": {
+    "description": "会自己上网找照片收藏",
+    "type": "bool",
+    "hint": "开启后她会按自己的喜好上网找好看的照片，看图判断合适后存进自己的照片库。",
+    "default": true
+  },
+  "photo_query": {
+    "description": "自己找照片的搜索关键词",
+    "type": "string",
+    "hint": "留空就按她的喜好让模型想；也可以手动填，比如「治愈系 小猫」「日常 风景」；多个关键词用逗号/顿号/换行分开，每次随机挑一个。",
+    "default": ""
+  },
+  "auto_prefs": {
+    "description": "会自己上网补喜好",
+    "type": "bool",
+    "hint": "开启后，空着或少于 2 条的分类会按间隔自己让机器人上网补 3~5 条。",
+    "default": true
+  },
+  "prefs_every_hours": {
+    "description": "自动补喜好间隔（小时）",
+    "type": "int",
+    "hint": "隔多久自己补一次喜好，默认 2 小时；每次补一个空或少的分类。",
+    "default": 2
+  },
+  "photo_collect_every_hours": {
+    "description": "自己找照片间隔（小时）",
+    "type": "int",
+    "hint": "隔多久自己上网找一次照片，默认 8 小时。",
+    "default": 8
+  },
+  "auto_photo_send": {
+    "description": "会主动给QQ好友发照片",
+    "type": "bool",
+    "hint": "开启后会挑照片库里合适的照片，主动发给最近聊过的 QQ 好友（9-23 点）。",
+    "default": true
+  },
+  "photo_send_every_hours": {
+    "description": "主动发照片间隔（小时）",
+    "type": "int",
+    "hint": "隔多久主动发一次照片给好友，默认 8 小时。",
+    "default": 8
+  },
+  "image_cooldown_min": {
+    "description": "发图最短间隔（分钟）",
+    "type": "int",
+    "hint": "同一个人在这么多分钟内最多发一张图；0 表示不限制（仍建议少发）。",
+    "default": 10
+  },
+  "dates_enabled": {
+    "description": "会记重要日子",
+    "type": "bool",
+    "hint": "开启后会记住生日、纪念日等，临近/当天会自然提一句。",
+    "default": true
+  },
+  "sleep_enabled": {
+    "description": "会睡觉（作息）",
+    "type": "bool",
+    "hint": "开启后在睡觉时间段不自动回复（管理员和命令仍可叫醒）。",
+    "default": false
+  },
+  "sleep_start": {
+    "description": "睡觉开始（点，0-23）",
+    "type": "int",
+    "hint": "北京时间；默认 0 点。开始大于结束表示跨午夜。",
+    "default": 0
+  },
+  "sleep_end": {
+    "description": "睡觉结束（点，0-23）",
+    "type": "int",
+    "hint": "北京时间；默认 8 点。",
+    "default": 8
+  },
+  "weather_enabled": {
+    "description": "会看天气",
+    "type": "bool",
+    "hint": "开启后她想聊天气时可以用 persona_weather 查真实天气，别乱编。",
+    "default": true
+  },
+  "weather_city": {
+    "description": "她所在的城市",
+    "type": "string",
+    "hint": "查天气默认用这个城市，比如：北京。",
+    "default": ""
+  },
+  "voice_enabled": {
+    "description": "会发语音条",
+    "type": "bool",
+    "hint": "开启后她可以用 TTS 把想说的话发成语音条；需要先在 AstrBot 配好语音合成（TTS）。",
+    "default": true
+  },
+  "voice_cooldown_min": {
+    "description": "发语音最短间隔（分钟）",
+    "type": "int",
+    "hint": "同一个聊天这么多分钟内最多发一条语音。",
+    "default": 5
+  },
+  "share_enabled": {
+    "description": "会主动分享日常",
+    "type": "bool",
+    "hint": "开启后她会在白天偶尔主动给最近聊过的人发一句自己在干嘛。",
+    "default": false
+  },
+  "share_every_hours": {
+    "description": "主动分享间隔（小时）",
+    "type": "int",
+    "hint": "默认 8 小时；9-23 点以外不主动发。",
+    "default": 8
+  },
+  "cycle_enabled": {
+    "description": "会记生理期/心情",
+    "type": "bool",
+    "hint": "开启后按上次生理期日期推算身体状态，聊天时自然带一点。",
+    "default": false
+  },
+  "cycle_start": {
+    "description": "上次生理期开始日期",
+    "type": "string",
+    "hint": "格式 YYYY-MM-DD（比如 2026-12-10）。",
+    "default": ""
+  },
+  "cycle_len": {
+    "description": "周期长度（天）",
+    "type": "int",
+    "hint": "默认 28 天。",
+    "default": 28
+  },
+  "period_days": {
+    "description": "生理期持续（天）",
+    "type": "int",
+    "hint": "默认 5 天。",
+    "default": 5
+  },
+  "steal_sticker": {
+    "description": "会偷表情包",
+    "type": "bool",
+    "hint": "看到别人发的有趣表情包/图，会偷偷收藏并写备注。",
+    "default": true
+  },
+  "fun_enabled": {
+    "description": "会找有趣的事",
+    "type": "bool",
+    "hint": "开启后会翻热搜找好玩的记下来，聊天时可以当话题。",
+    "default": true
+  },
+  "fun_every_hours": {
+    "description": "找有趣的事间隔（小时）",
+    "type": "int",
+    "hint": "默认 6 小时找一次。",
+    "default": 6
+  },
+  "fun_share_enabled": {
+    "description": "找到趣事后分享给最近聊过的人",
+    "type": "bool",
+    "hint": "每次找到新的趣事，会挑一条用随口分享的语气发给最近聊过的私聊对象；不会发到群里。",
+    "default": true
+  },
+  "fun_topics": {
+    "description": "找趣事的范围（逗号/顿号/换行分开）",
+    "type": "string",
+    "hint": "默认按游戏、美食、萌宠、穿搭等日常范围筛；留空就改用「提示词」页的关键词。",
+    "default": "游戏、美食、萌宠、穿搭、追剧、电影、音乐、旅行、拍照、甜品、校园、恋爱、生活、搞笑"
+  },
+  "reply_delay_enabled": {
+    "description": "回消息别总秒回",
+    "type": "bool",
+    "hint": "开启后 AI 文字回复会随机等几秒到几十秒再发；管理员命令不受影响。",
+    "default": true
+  },
+  "reply_delay_min": {
+    "description": "回复最短等待（秒）",
+    "type": "int",
+    "hint": "在最短和最长之间随机等；0=可以不等。",
+    "default": 1
+  },
+  "reply_delay_max": {
+    "description": "回复最长等待（秒）",
+    "type": "int",
+    "hint": "调大后会偶尔隔久一点再回；比如 20 秒。",
+    "default": 20
+  },
+  "master_control": {
+    "description": "总控（人格优先）",
+    "type": "bool",
+    "hint": "打开后本插件统一压住其他插件：关闭 AstrBot 自带分段、关闭 private_companion 分段、outputpro 分段基准 2 条、打开用户识别和群名显示。不再改 AstrBot 的『忽略机器人自己发送的消息』：那个开关会连机器人自己被禁言/被踢的事件一起过滤，导致群事件通知收不到。关掉总控就不管这些，自己手动设。",
+    "default": true
+  },
+  "life_enabled": {
+    "description": "此刻状态（心情/精力/在干嘛）",
+    "type": "bool",
+    "hint": "开启后每轮会带上机器人此刻的心情、精力和在干嘛，按状态说话；不用每轮报备。状态会按时间/聊天自动更新，面板可手动换一个此刻。",
+    "default": true
+  },
+  "life_update_every_min": {
+    "description": "此刻状态更新间隔（分钟）",
+    "type": "int",
+    "hint": "默认 90 分钟更新一次；0=不自动更新，只用手动/默认状态。",
+    "default": 90
+  },
+  "life_plan_enabled": {
+    "description": "今日安排（每天的小行程）",
+    "type": "bool",
+    "hint": "每天自动给机器人排一份今天的安排（4~8 条，按日期/作息/最近聊天生成），聊天、主动消息会自然参考，面板「生活日常 → 生活」随时能看；关闭只用默认作息。",
+    "default": true
+  },
+  "life_diary_enabled": {
+    "description": "每日日记（每天一篇）",
+    "type": "bool",
+    "hint": "每天晚上 21 点后自动写一小篇当天的日记（心情 + 小片段），只给自己看，会给聊天和主动消息当参考；面板「生活日常 → 生活」能看、能手动重写。",
+    "default": true
+  },
+  "life_diary_keep": {
+    "description": "日记保留天数",
+    "type": "int",
+    "hint": "默认 30 天；超出的旧日记自动删掉，7~90 天可调。",
+    "default": 30
+  },
+  "double_text_enabled": {
+    "description": "偶尔补一句（私聊）",
+    "type": "bool",
+    "hint": "私聊回完过 25~80 秒，偶尔再补一句/追问一句；用户已经回了、或者模型觉得没话补就不发。只在私聊，群聊不发。",
+    "default": true
+  },
+  "double_text_chance": {
+    "description": "补一句概率（%）",
+    "type": "int",
+    "hint": "每次私聊回复后，有多大概率安排一次“过一会儿补一句”；默认 12。0=关闭。",
+    "default": 12
+  },
+  "group_vibe_enabled": {
+    "description": "群氛围",
+    "type": "bool",
+    "hint": "自动读每个群最近的聊天，总结语气/节奏/常聊话题/怎么接；群聊每轮自然带上。可在面板「长期记忆 → 群聊」里手动重新看。",
+    "default": true
+  },
+  "group_vibe_every_hours": {
+    "description": "群氛围更新间隔（小时）",
+    "type": "int",
+    "hint": "默认 12 小时；0=不自动更新，只手动。每个 5 分钟最多更新一个群，避免一次性刷太多模型调用。",
+    "default": 12
+  },
+  "offline_catchup_enabled": {
+    "description": "掉线补回",
+    "type": "bool",
+    "hint": "上线后发现有些私聊/群里的@还没来得及回，就按上下文补回一次；只补最近一段时间内、确实没有回复的，至少隔一段时间才检查，不会反复补。",
+    "default": true
+  },
+  "offline_catchup_max_age_hours": {
+    "description": "补回最多看多久（小时）",
+    "type": "int",
+    "hint": "只补这段时间内没回的消息，默认 12 小时；太久的就不翻旧账了。",
+    "default": 12
+  },
+  "offline_catchup_parallel": {
+    "description": "补回同时拉几个聊天（1~8）",
+    "type": "int",
+    "hint": "补回时同时拉取历史的聊天数，默认 3；拉得太慢可以调小，拉得太久可以调大。",
+    "default": 3
+  },
+  "offline_catchup_private": {
+    "description": "补回私聊漏消息",
+    "type": "bool",
+    "hint": "开启后，私聊里漏掉、机器人后面没接过的消息会补回。",
+    "default": true
+  },
+  "offline_catchup_group": {
+    "description": "补回群里叫我时",
+    "type": "bool",
+    "hint": "开启后，群里有人 @机器人 / 叫昵称 / 回复她时会补回；普通群聊不插嘴。",
+    "default": true
+  },
+  "offline_catchup_style": {
+    "description": "补回语气",
+    "type": "string",
+    "hint": "决定补回时用什么语气；看当时心情会按此刻状态自己选。",
+    "options": [
+      "自然刚看到",
+      "软一点",
+      "嘴硬一点",
+      "先吐槽再接",
+      "看当时心情"
+    ],
+    "default": "自然刚看到"
+  },
+  "offline_catchup_max_replies": {
+    "description": "每次最多补几个聊天",
+    "type": "int",
+    "hint": "默认 20，范围 1~50；没补完的会留到下一次。",
+    "default": 20
+  },
+  "offline_catchup_every_min": {
+    "description": "自动检查间隔（分钟）",
+    "type": "int",
+    "hint": "默认 30 分钟检查一次，范围 5~240；上线重连和热重载仍会立即检查。",
+    "default": 30
+  },
+  "offline_catchup_followup_chance": {
+    "description": "补完再补一句概率（%）",
+    "type": "int",
+    "hint": "私聊补回后，偶尔再补一句/追问一句，默认 8%；需要同时开着『偶尔补一句』。0=关闭。",
+    "default": 8
+  },
+  "priority_catchup_enabled": {
+    "description": "掉线补回按优先级",
+    "type": "bool",
+    "hint": "开启后，补回时高优先级聊天先补；同一优先级再按最近消息排。",
+    "default": true
+  },
+  "priority_reply_enabled": {
+    "description": "优先回谁的消息（高优先级）",
+    "type": "bool",
+    "hint": "开启后，高优先级聊天在平时回复时会跳过本插件自己的 1~20 秒随机等待，回得更快；不影响模型思考和网络时间。",
+    "default": true
+  },
+  "priority_admins": {
+    "description": "管理员自动最高优先级",
+    "type": "bool",
+    "hint": "管理员默认算最高优先级；关掉后管理员要进名单才有优先级。",
+    "default": true
+  },
+  "priority_ids": {
+    "description": "高优先级名单（QQ号 / 群号，越靠前越优先）",
+    "type": "string",
+    "hint": "用逗号或空格分隔；私聊匹配 QQ 号，群聊匹配群号或消息里出现的管理员/名单成员。",
+    "default": ""
+  },
+  "ignore_enabled": {
+    "description": "不聊名单生效",
+    "type": "bool",
+    "hint": "开启后，不聊名单里的 QQ/群不回复、不补回、不主动分享。",
+    "default": true
+  },
+  "ignore_ids": {
+    "description": "不聊名单（QQ号 / 群号）",
+    "type": "string",
+    "hint": "用逗号或空格分隔；私聊按 QQ 号，群聊按群号；群里填某个 QQ 只跳过这个人。",
+    "default": ""
+  },
+  "max_bubbles": {
+    "description": "最多几条气泡",
+    "type": "int",
+    "hint": "输出守门：纯文字回复最多拆成几条，默认 2；设 1 就是一条。",
+    "default": 2
+  },
+  "manage_group": {
+    "description": "审批群",
+    "hint": "bot收到的好友申请、群邀请在审批群里审批, 不填则将审批信息私发给bot管理员",
+    "type": "string",
+    "default": ""
+  },
+  "manage_users": {
+    "description": "审批员",
+    "hint": "bot管理员已默认添加为审批员, 此外可添加其他审批员。 审批员才有权限审批Bot收到的好友申请和群邀请",
+    "type": "list",
+    "default": []
+  },
+  "check": {
+    "description": "抽查配置",
+    "hint": "",
+    "type": "object",
+    "items": {
+      "count": {
+        "description": "抽查消息默认数量",
+        "type": "int",
+        "hint": "每次抽查默认抽查多少条消息，“抽查”命令可输入一个数字来指定抽查数量，自动抽查使用默认值",
+        "slider": {
+          "min": 1,
+          "max": 100,
+          "step": 1
+        },
+        "default": 20
+      },
+      "batch_size": {
+        "description": "单次转发消息数量",
+        "type": "int",
+        "hint": "由于一次性转发过多消息容易报错，所有插件采用了分批次转发的策略。此处定义每次转发的消息数量，消息超过此数量会自动分批次转发",
+        "slider": {
+          "min": 10,
+          "max": 60,
+          "step": 1
+        },
+        "default": 40
+      },
+      "check_new_group": {
+        "description": "是否自动抽查群聊天记录",
+        "hint": "开启后，每次触发群管理事件时，bot会自动抽查对应群的聊天记录",
+        "type": "bool",
+        "default": true
+      },
+      "delay": {
+        "description": "新群延迟抽查时间（秒）",
+        "hint": "机器人被拉入新群后，等待多少秒再执行自动抽查",
+        "type": "int",
+        "slider": {
+          "min": 0,
+          "max": 600,
+          "step": 1
+        },
+        "default": 30
+      }
+    }
+  },
+  "request": {
+    "description": "请求配置",
+    "hint": "请求类事件：群邀请、好友申请",
+    "type": "object",
+    "items": {
+      "group_blacklist": {
+        "description": "群聊黑名单",
+        "hint": "当收到黑名单群聊的群邀请时, bot会自动拒绝",
+        "type": "list",
+        "default": []
+      },
+      "user_blacklist": {
+        "description": "用户黑名单",
+        "hint": "群聊黑名单中的用户拉bot进群或添加bot为好友时, 会被自动拒绝",
+        "type": "list",
+        "default": []
+      },
+      "auto_reject_group": {
+        "description": "自动拒绝群邀请(优先级较高)",
+        "hint": "开启后, Bot将自动拒绝所有群邀请",
+        "type": "bool",
+        "default": false
+      },
+      "auto_agree_group": {
+        "description": "自动同意群邀请",
+        "hint": "开启后, Bot将自动同意黑名单以外的所有群邀请",
+        "type": "bool",
+        "default": false
+      },
+      "auto_reject_friend": {
+        "description": "自动拒绝好友请求(优先级较高)",
+        "hint": "开启后, Bot将自动拒绝所有好友请求",
+        "type": "bool",
+        "default": false
+      },
+      "auto_agree_friend": {
+        "description": "自动同意好友请求",
+        "hint": "开启后, Bot将自动同意黑名单以外的所有好友请求",
+        "type": "bool",
+        "default": false
+      }
+    }
+  },
+  "notice": {
+    "description": "通知配置",
+    "hint": "通知类事件：被设为管理员、被撤了管理员、被禁言、被拉进群、被踢出群",
+    "type": "object",
+    "items": {
+      "notify_enabled": {
+        "description": "群事件通知",
+        "hint": "被设/撤管理员、被禁言/解禁、被踢、被拉进群时通知审批群/审批员；只关通知，风控自动退群和拉黑照常",
+        "type": "bool",
+        "default": true
+      },
+      "block_small_group": {
+        "description": "拉群最小群人数",
+        "hint": "Bot加的群人数若 <=50 人将自动退群, 可有效防止被乱拉小群（QQ机制：对于 <=50 人的群聊，不经同意就能被强制拉进群）, 但审批员拉群不受此限制",
+        "type": "bool",
+        "default": false
+      },
+      "min_group_size": {
+        "description": "拉群最小群人数",
+        "hint": "固定值，不显示",
+        "type": "int",
+        "default": 50,
+        "invisible": true
+      },
+      "max_group_size": {
+        "description": "拉群最大群人数",
+        "hint": "Bot加的群人数若大于此值将自动退群, 可防止被乱拉进千人大群, 但审批员拉群不受此限制",
+        "type": "int",
+        "slider": {
+          "min": 500,
+          "max": 3000,
+          "step": 100
+        },
+        "default": 2000
+      },
+      "max_group_capacity": {
+        "description": "Bot的最大群容量",
+        "hint": "Bot加的群若超过此容量将自动退群，可有效防止被拉进太多群。 但审批员拉群不受此限制",
+        "type": "int",
+        "slider": {
+          "min": 0,
+          "max": 300,
+          "step": 10
+        },
+        "default": 100
+      },
+      "max_ban_days": {
+        "description": "触发自动退群的禁言天数",
+        "hint": "bot被禁言超过此时间时将自动退群, 单位为天",
+        "type": "int",
+        "slider": {
+          "min": 0,
+          "max": 30,
+          "step": 1
+        },
+        "default": 3
+      },
+      "kick_block_user": {
+        "description": "被踢则拉黑用户",
+        "hint": "当 bot 被踢出群聊时， bot 将自动拉黑踢 bot 的用户，下次收到此人的群邀请、好友申请时将自动拒绝",
+        "type": "bool",
+        "default": true
+      },
+      "kick_block_group": {
+        "description": "被踢则拉黑群聊",
+        "hint": "当 bot 被踢出群聊时， bot 将自动拉黑该群，下次收到该群的群邀请时将自动拒绝",
+        "type": "bool",
+        "default": true
+      },
+      "mutual_blacklist": {
+        "description": "互斥成员",
+        "hint": "互斥成员，bot加入群时，若群内有这些成员，bot将自动退群。但审批员拉群不受此限制。",
+        "type": "list",
+        "default": []
+      }
+    }
+  },
+  "call_names": {
+    "description": "机器人昵称（判断群里是不是在叫机器人用）",
+    "type": "string",
+    "hint": "逗号或顿号分隔。群聊里有人 @机器人、叫这些昵称或回复她时才会补回消息；留空就只看 @ 和回复。",
+    "default": ""
+  },
+  "persona_id": {
+    "description": "使用的人格（AstrBot 人格名）",
+    "type": "string",
+    "hint": "填 AstrBot 里人格的名称；留空就跟随 AstrBot 当前默认人格。插件自己的后台任务会按这个人格来说话。",
+    "default": ""
+  },
+  "persona_prompt": {
+    "description": "自定义人格设定（可选）",
+    "type": "text",
+    "hint": "直接粘贴人格设定；填写后后台任务优先用它，留空就读取上面选择的人格。",
+    "default": ""
+  }
+}
